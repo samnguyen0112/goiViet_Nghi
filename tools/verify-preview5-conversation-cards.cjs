@@ -284,23 +284,23 @@ const out = path.join(root, 'verification/conversation-cards-5');
       await openStationDeck('th');
       await drawExact('th-c2');
       await page.locator('[data-canva-role="visitor"]').click();
-      assert.match(await page.locator('#conversationSealHint').textContent(), /Trả lời câu hỏi/);
+      assert.equal(await page.locator('#conversationSealHint').textContent(), 'Chạm dấu sen để mở hoạt động cùng cả nhà.');
       await page.locator('#deckModal [data-set-lang="en"]').click();
-      assert.match(await page.locator('#conversationSealHint').textContent(), /Answer the question/);
+      assert.equal(await page.locator('#conversationSealHint').textContent(), 'Tap the lotus seal to open an activity for the family.');
       await page.locator('#deckModal [data-set-lang="vi"]').click();
       await peelSeal();
       const expected = await page.evaluate(original => original
         ? state.activeCard.activities[0]
         : GoiVietCanvaCards.activityFor(state.activeCard, 'visitor').vi, useOriginalActivity);
       if (useOriginalActivity) await page.locator('button[onclick="swapCardActivity()"]').click();
-      else assert.match(expected, /đặc sản quê bạn/);
+      else assert.match(expected, /thức quà quê/);
       assert.equal(await activity.textContent(), expected);
       await leaveDeck();
       await arriveAt('hue');
       await openStationDeck('hue');
       // Use the opposite activity mode at Huế to catch either value leaking from the last card.
       await drawExact(useOriginalActivity ? 'hue-c1' : 'hue-c2');
-      if (!useOriginalActivity) assert.match(await page.locator('#conversationSealHint').textContent(), /Chọn đáp án/);
+      if (!useOriginalActivity) assert.equal(await page.locator('#conversationSealHint').textContent(), 'Chạm dấu sen để mở hoạt động cùng cả nhà.');
       assert.equal(await page.evaluate(() => state.canvaActivityOn), useOriginalActivity);
       await leaveDeck();
       await arriveAt('th');

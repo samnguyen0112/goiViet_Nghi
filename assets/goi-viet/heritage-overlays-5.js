@@ -21,7 +21,8 @@
   const options = [
     ['#btnSoundToggle', '<path d="m11 5-6 4H2v6h3l6 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>', 'settings.soundHint', 'Tiếng tàu và giai điệu dân gian.'],
     ['#btnTheme', '<path d="M20.9 13a9 9 0 1 1-9.9-9.9A7 7 0 0 0 20.9 13Z"/>', 'settings.darkHint', 'Sắc trầm dịu mắt khi khám phá.'],
-    ['#btnReducedMotion', '<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/>', 'settings.motionHint', 'Tiết chế hiệu ứng và chuyển cảnh.']
+    ['#btnReducedMotion', '<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/>', 'settings.motionHint', 'Tiết chế hiệu ứng và chuyển cảnh.'],
+    ['#btnPlayModeToggle', '<path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="3.5"/>', 'settings.playModeHint', 'Thêm dấu Lộc Văn Hóa và thử thách vui ngắn.']
   ];
   for (const [selector, paths, hintKey, fallback] of options) {
     const button = settings.querySelector(selector); if (!button) continue;
@@ -34,9 +35,10 @@
     button.setAttribute('aria-describedby', hint.id);
   }
   function syncSwitches() {
-    for (const id of ['btnSoundToggle','btnTheme','btnReducedMotion']) {
+    for (const id of ['btnSoundToggle','btnTheme','btnReducedMotion','btnPlayModeToggle']) {
       const button = document.getElementById(id); if (!button) continue;
       const enabled = id === 'btnTheme' ? document.documentElement.dataset.theme === 'dark'
+        : id === 'btnPlayModeToggle' ? (typeof state === 'object' && state ? state.playMode === 'festive' : document.documentElement.dataset.playMode === 'festive')
         : typeof state === 'object' && state ? Boolean(id === 'btnSoundToggle' ? state.soundEnabled : state.reducedMotion)
           : button.getAttribute('aria-pressed') === 'true';
       // The observer fires for any change inside the menu; most leave these switches as they are.
@@ -52,9 +54,12 @@
   if (compact) {
     settings.querySelector('#btnSoundToggle-hint').hidden = true;
     settings.querySelector('#btnTheme-hint').hidden = true;
+    const playHint = settings.querySelector('#btnPlayModeToggle-hint');
+    if (playHint) playHint.hidden = true;
   }
   new MutationObserver(syncSwitches).observe(settings,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled']});
-  new MutationObserver(syncSwitches).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(syncSwitches).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-play-mode']});
+  document.addEventListener('goiviet:playmodechange', syncSwitches);
   syncSwitches();
   const source = document.getElementById('mapSourcesContent');
   if (!source) return;

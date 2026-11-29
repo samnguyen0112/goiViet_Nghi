@@ -14,6 +14,26 @@
     const shown = value => (value && config && value === config.defaultMusicName ? T('music.default', value) : value);
     let audio = null, objectURL = null, label = '', previewing = false, userPaused = false;
     let blocked = false, playPending = false, failed = false, ended = false, revision = 0;
+    let duckFactor = 1, duckMidTimer = null, duckEndTimer = null;
+    const clearDuckTimers = () => {
+      if (duckMidTimer) { clearTimeout(duckMidTimer); duckMidTimer = null; }
+      if (duckEndTimer) { clearTimeout(duckEndTimer); duckEndTimer = null; }
+    };
+    const applyDuckVolume = () => {
+      if (!audio) return;
+      const state = getState();
+      const fade = previewing || keep.checked ? 1 : clamp((config.duration - state.time) / config.musicFadeOut, 0, 1);
+      audio.volume = state.phase === 'fading' ? 0 : clamp(volume.value, 0, 1) * fade * duckFactor;
+    };
+    window.GoiVietHomeMusicDuck = (durationMs = 620) => {
+      if (!audio || audio.paused) return;
+      clearDuckTimers();
+      duckFactor = 0.58;
+      applyDuckVolume();
+      const total = clamp(durationMs, 220, 2000);
+      duckMidTimer = setTimeout(() => { duckFactor = 0.80; applyDuckVolume(); }, Math.round(total * 0.65));
+      duckEndTimer = setTimeout(() => { duckFactor = 1; applyDuckVolume(); clearDuckTimers(); }, total);
+    };
     const prefsKey = 'goi-viet-opening-music-prefs-v1';
     let preferences = { volume: config.volume, offset: config.musicOffset, keep: config.continueMusic };
     try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefsKey) || '{}') }; } catch (_) {}
@@ -44,6 +64,7 @@
       } finally { db.close(); }
     };
     const disposeAudio = () => {
+      clearDuckTimers(); duckFactor = 1;
       if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
       audio = null; if (objectURL) URL.revokeObjectURL(objectURL); objectURL = null; playPending = false;
     };
@@ -70,7 +91,7 @@
         try { audio.currentTime = Math.min(target, Math.max(0, audio.duration - .05)); } catch (_) {}
       }
       const fade = previewing || keep.checked ? 1 : clamp((config.duration - state.time) / config.musicFadeOut, 0, 1);
-      audio.volume = state.phase === 'fading' ? 0 : clamp(volume.value, 0, 1) * fade;
+      audio.volume = state.phase === 'fading' ? 0 : clamp(volume.value, 0, 1) * fade * duckFactor;
       if (!wants || fade === 0) { audio.pause(); updateButtons(); return; }
       if (gesture) blocked = false;
       if (audio.paused && !playPending && !blocked) {

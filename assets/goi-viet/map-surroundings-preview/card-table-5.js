@@ -5,18 +5,12 @@
   const T = (key, vars) => (window.GoiVietI18n ? window.GoiVietI18n.t(key, vars) : key);
   const front = byId('cardFrontState');
   const seal = byId('conversationSeal');
-  const sealHint = byId('conversationSealHint');
   const scrollBody = byId('deckScrollBody');
-  if (!front || !seal || !sealHint || !scrollBody) return;
+  if (!front || !seal || !scrollBody) return;
   const viewport = byId('drawnCardViewport');
   const flipper = byId('card3DFlipper');
   const explanation = byId('answerExplanationBox');
   const narrow = matchMedia('(max-width: 860px)');
-  const quizSealHintKey = sealHint.dataset.i18n;
-  const canvaSealHint = {
-    vi: 'Trả lời câu hỏi, rồi chạm dấu Hoa Sen để mở thử thách.',
-    en: 'Answer the question, then tap the lotus seal to open the challenge.',
-  };
 
   // The cover stays hidden until the player asks to see it.
   const wrap = document.createElement('div');
@@ -39,8 +33,6 @@
   const tools = document.createElement('div');
   tools.className = 'card-face-tools';
   tools.append(coverButton, byId('cardLinkedStoryContext'));
-  const activityNote = byId('activityGentleNote');
-  activityNote.removeAttribute('data-i18n');
   const memoryDrawer = byId('memoryDetailsDrawer');
   const timerDisplay = byId('listeningTimerDisplay');
   memoryDrawer.addEventListener('toggle', () => {
@@ -279,17 +271,9 @@
     const canva = window.GoiVietCanvaCards;
     const isCanva = Boolean(canva && canva.has(card));
     const lang = window.GoiVietI18n ? window.GoiVietI18n.lang() : 'vi';
-    activityNote.textContent = lang === 'vi' ? 'Hoạt động tự nguyện, không chấm điểm.' : 'Activities are optional and unscored.';
     reviewButton.textContent = lang === 'vi' ? 'Xem lại câu hỏi' : 'Review the question';
     explanationButton.textContent = lang === 'vi' ? 'Xem giải thích' : 'See explanation';
     for (const [side, button] of Object.entries(faceButtons)) button.textContent = faceLabels[side][lang];
-    if (isCanva) {
-      sealHint.removeAttribute('data-i18n');
-      sealHint.textContent = canvaSealHint[lang] || canvaSealHint.vi;
-    } else {
-      sealHint.dataset.i18n = quizSealHintKey;
-      sealHint.textContent = T(quizSealHintKey);
-    }
     kicker.textContent = T(isCanva ? 'table.kickerFor' : 'table.kickerAbout');
     script.textContent = isCanva ? T(canva.role(card) === 'visitor' ? 'table.forVisitor' : 'table.forLocal') : label.toLocaleLowerCase(lang);
     const art = window.GoiVietCardCovers && place ? window.GoiVietCardCovers.art(place, label) : null;

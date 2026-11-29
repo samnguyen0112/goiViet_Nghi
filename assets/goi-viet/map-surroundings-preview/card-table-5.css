@@ -64,6 +64,24 @@
 #deckModal #cardFrontState :is(#btnRevealAnswer, .canva-open):not(:disabled):hover { filter: brightness(1.04); transform: translateY(-1px); }
 #deckModal #cardFrontState.is-canva-card .question-text { margin-block: auto; padding: 9px 0; font-size: clamp(17px, 2.7dvh, 22px); }
 #deckModal #cardFrontState #answerExplanationBox { margin-top: 7px !important; padding: 8px 10px; background: #fff8e6; border-left-color: #c9a15a; --focus-ring: #9e2835; }
+#deckModal #cardFrontState #answerExplanationBox[data-tone="correct"] { border-left-color: #2b6e48; background: #f3fbf5; }
+#deckModal #cardFrontState #answerExplanationBox[data-tone="correct"] #answerStatusHeading { color: #1f5c3a !important; }
+#deckModal #cardFrontState #answerExplanationBox[data-tone="wrong"] { border-left-color: #b45d2a; background: #fff7ed; }
+#deckModal #cardFrontState #answerExplanationBox[data-tone="wrong"] #answerStatusHeading { color: #8c3f14 !important; }
+#deckModal #cardFrontState #answerExplanationBox[data-tone="learn"] { border-left-color: #c9a15a; background: #fff8e6; }
+#deckModal #cardFrontState .option-btn.correct-reveal { box-shadow: 0 0 0 2px #ffdf8e99; }
+#deckModal #cardFrontState:has(#answerExplanationBox[data-tone="correct"]) .option-btn.correct-reveal { animation: gv-correct-pop .36s cubic-bezier(.22, 1, .36, 1) both; }
+#deckModal #cardFrontState .option-btn.wrong-reveal { animation: gv-wrong-nudge .32s ease both; }
+@keyframes gv-correct-pop {
+  0% { transform: scale(.985); }
+  55% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+@keyframes gv-wrong-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  65% { transform: translateX(3px); }
+}
 #deckModal #cardFrontState #answerExplanationBox > div:last-child { padding-top: 4px !important; border-top: 0 !important; }
 #deckModal #cardFrontState #answerExplanationBox .btn-primary { min-height: 30px; padding: 5px 9px; }
 #deckModal #cardFrontState:has(#answerExplanationBox.visible) > :is(#cardHintBox, div:has(> #cardSelectHint)) { display: none !important; }
@@ -220,7 +238,7 @@ html[data-theme=dark] #deckModal #drawnCardViewport { background: radial-gradien
   #deckModal .deck-header-actions :is(.craft-btn, [data-set-lang]) { min-height: 32px; padding: 4px 8px; font-size: 11px; }
   #deckModal .deck-header-actions .gv-lang-toggle { width: 72px; min-height: 32px; }
   #deckModal #deckRemainingBadge { font-size: 11px; }
-  #deckModal .conversation-fan-stage { height: clamp(224px, 37dvh, 310px); }
+  #deckModal .conversation-fan-stage { height: clamp(252px, 39dvh, 310px); }
   #deckModal .fanned-deck-container { height: 100%; }
   #deckModal #cardFrontState:not(.is-canva-card) .card-face-title { display: none; }
   #deckModal #cardFrontState .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -234,6 +252,9 @@ html[data-theme=dark] #deckModal #drawnCardViewport { background: radial-gradien
   #deckModal #cardBackState .conversation-seal { padding-inline: 34px; }
 }
 @media (max-width: 600px) and (max-height: 650px) {
+  /* The dialog heading and draw button identify the deck on short screens. */
+  #deckModal :is(.conversation-deck-kicker, #conversationDeckTitle, #deckPromptParagraph) { display: none !important; }
+  #deckModal .conversation-fan-stage { margin-bottom: 16px; }
   #deckModal .deck-header { padding-block: 6px; }
   #deckModal #drawnCardViewport, #deckModal #drawnCardViewport:has(#cardFrontState:not(.is-canva-card)) { padding-block: 6px; }
   #deckModal .card-face-nav { margin-bottom: 4px; }

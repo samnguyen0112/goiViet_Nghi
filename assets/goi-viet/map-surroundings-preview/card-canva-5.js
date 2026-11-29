@@ -1,61 +1,62 @@
-/* P5-06 (2026-11-21): the back of the group's Canva cards (Canva design by Nghi Phương), on the web.
-   One card per deck below has the Canva content: the card whose label matches the Canva cover (Văn hóa for 12 decks,
-   Nét đẹp for Cần Thơ and An Giang, Địa danh for Đà Nẵng). Instead of A/B/C it asks one open question for locals
-   ("Người địa phương") and one for visitors ("Không phải người địa phương"); the challenge under each question opens on
-   the connection face, before the card's own activities. The other three cards of each deck keep the web questions.
-   Text is the Canva text. Only obvious slips were fixed (sồng → sống, búng tráng → búng trán, thương trộm nhớ →
-   thương thầm nhớ trộm, "một 1", missing or stray quotes and question marks, the film title "Vĩ tuyến 17 ngày và đêm"),
-   and two Huế lines name what the web shows ("mặt bìa" for the photo side, "danh sách sau" for the hidden list).
-   English and the answer hints ("hint") were written for the web and should be checked by the group. Gaps left as in Canva: the two Hà Nội
-   questions are the same, the Quảng Trị visitor challenge ends mid-sentence, Huế (visitor) and An Giang (visitor)
-   have no challenge, so those cards start with their own activities. */
+/* The 15 Canva cards (cover design by Nghi Phương) offer a local and a visitor question.
+   Each side has a family activity. Sides with a factual answer can also be scored in Hội làng. */
 (function () {
   'use strict';
   const CARDS = {
     'hn-c2': {
       local: {
+        topic: 'Văn hóa',
         q: { vi: 'Theo bạn, điều gì làm nên nét đặc trưng của người Tràng An / người Hà Nội?', en: 'What do you think makes the people of Tràng An – Hà Nội – who they are?' },
-        act: { vi: 'Vòng tròn: hỏi người chơi rằng Hà Nội có sáp nhập với tỉnh nào không? Nếu câu trả lời sai, người chơi phải thực hiện theo yêu cầu của mọi người.', en: 'Round the circle: ask each player whether Hà Nội was merged with another province. Whoever answers wrong does what everyone asks.' },
-        hint: { vi: 'Vòng tròn: Hà Nội không sáp nhập với tỉnh nào trong đợt sắp xếp năm 2025.', en: 'The circle: Hà Nội was not merged with any province in the 2025 reorganisation.' },
+        act: { vi: "Cùng kể một lời chào hoặc cách mời khách mà nhà mình hay dùng.", en: "Share a greeting or a way your family welcomes guests." },
+        prompt: { vi: "Nghĩ về cách chào hỏi, lời ăn tiếng nói hoặc cách mời khách.", en: "Think about greetings, ways of speaking or how people welcome a guest." },
       },
       visitor: {
-        q: { vi: 'Theo bạn, điều gì làm nên nét đặc trưng của người Tràng An / người Hà Nội?', en: 'What do you think makes the people of Tràng An – Hà Nội – who they are?' },
-        act: { vi: 'Vòng tròn: hỏi người chơi rằng Hà Nội có sáp nhập với tỉnh nào không? Nếu câu trả lời sai, người chơi phải thực hiện theo yêu cầu của mọi người.', en: 'Round the circle: ask each player whether Hà Nội was merged with another province. Whoever answers wrong does what everyone asks.' },
-        hint: { vi: 'Vòng tròn: Hà Nội không sáp nhập với tỉnh nào trong đợt sắp xếp năm 2025.', en: 'The circle: Hà Nội was not merged with any province in the 2025 reorganisation.' },
+        topic: 'Món ăn',
+        q: { vi: 'Nếu có một buổi sáng dạo phố cổ Hà Nội, bạn muốn thử món ăn hay ghé góc phố nào đầu tiên, và vì sao?', en: 'If you had one morning to stroll through Hà Nội’s Old Quarter, which dish or street corner would you visit first, and why?' },
+        act: { vi: "Cùng ghép một buổi dạo phố cổ tưởng tượng. Ai muốn góp một món ăn hoặc một góc phố.", en: "Plan an imaginary stroll through the Old Quarter. Anyone who wants to can suggest a dish or a street corner." },
+        prompt: { vi: "Bạn có thể bắt đầu từ một hàng quà sáng hoặc một góc phố mình từng nghe kể.", en: "Start with a breakfast stall or a street corner you have heard about." },
       },
     },
     'th-c2': {
       local: {
-        q: { vi: 'Theo bạn, giọng nói người Thanh Hóa khác biệt như thế nào? Hãy minh họa bằng một câu chuyện hoặc cách nói đặc trưng.', en: 'How is the Thanh Hóa accent different? Show it with a story or a typical way of saying things.' },
-        act: { vi: 'Cả vòng thử nói theo giọng Thanh Hóa, ai nói không giống nhất sẽ phải đấm lưng cho 2 người bên cạnh.', en: 'Everyone tries the Thanh Hóa accent; whoever sounds least like it gives the two people beside them a back rub.' },
+        topic: 'Văn hóa',
+        q: { vi: 'Theo bạn, giọng nói người Thanh Hóa có nét gần gũi, đặc trưng gì? Hãy minh họa bằng một từ địa phương hoặc câu chuyện vui.', en: 'What makes the Thanh Hóa accent warm and distinctive? Share a local word or a fun story to show it.' },
+        act: { vi: "Ai muốn có thể chia sẻ một lời chào xứ Thanh để cả nhà thử đáp lại.", en: "Anyone who wants to can share a Thanh Hóa greeting for the family to try answering." },
+        prompt: { vi: "Thử nhớ một cách gọi thân mật hoặc một từ bạn từng nghe ở nhà.", en: "Try recalling a familiar greeting or a word you have heard at home." },
       },
       visitor: {
+        topic: 'Món ăn',
         q: { vi: 'Món đặc sản có vị chua nhẹ, thường được gói bằng lá chuối và được nhiều người mua làm quà khi đến Thanh Hóa là gì?', en: 'Which mildly sour speciality, wrapped in banana leaves, do visitors to Thanh Hóa often buy as a gift?' },
-        act: { vi: 'Nếu trả lời đúng, bạn được next lượt, nếu trả lời sai, kể tên một món đặc sản quê bạn và hứa sẽ mua cho người bên trái ăn.', en: 'Right: your turn is done. Wrong: name a speciality from your hometown and promise to buy it for the person on your left.' },
-        hint: { vi: 'Nem chua Thanh Hóa.', en: 'Thanh Hóa nem chua (fermented pork rolls).' },
+        act: { vi: "Cùng kể về một thức quà quê mà bạn muốn mời cả nhà thử.", en: "Share a treat from home that you would like the family to try." },
+        answer: { vi: 'Nem chua Thanh Hóa.', en: 'Thanh Hóa nem chua (fermented pork rolls).' },
       },
     },
     'hcm-c1': {
       local: {
-        q: { vi: 'Kể về nơi bạn thường tụ tập cùng bạn bè ngày trước. Sau đó, hỏi người trẻ nhất bàn về địa điểm tụ tập yêu thích của họ.', en: 'Tell us where you used to hang out with friends. Then ask the youngest at the table about their favourite hangout.' },
-        act: { vi: 'Người trẻ nhất bàn chọn một địa điểm tụ tập yêu thích và rủ cả bàn cùng đến đó!', en: 'The youngest at the table picks a favourite hangout and invites everyone to go there together!' },
+        topic: 'Địa danh',
+        q: { vi: "Bạn thường gặp bạn bè ở đâu ngày trước? Ai muốn có thể kể về một nơi mình thích gặp bạn bây giờ.", en: "Where did you used to meet your friends? Anyone who wants to can share where they like meeting friends now." },
+        act: { vi: "Cùng chọn một điểm hẹn tưởng tượng cho cả nhà và nói vì sao bạn thích nơi đó.", en: "Pick an imaginary meeting place for the family and say what you like about it." },
+        prompt: { vi: "Có thể là sân chơi, quán quen hoặc một góc phố.", en: "It could be a playground, a familiar café or a street corner." },
       },
       visitor: {
-        q: { vi: 'Kể tên 3 món đi từ Sài Gòn về Sài Gòn mà vẫn được tính là đặc sản tỉnh khác?', en: 'Name 3 dishes you can find all over Sài Gòn that still count as another province’s speciality.' },
-        act: { vi: 'Nếu bạn không trả lời được thì phải làm tour guide dẫn cả bàn đi 2 nơi hoặc thử 2 điều theo mặt trước lá bài.', en: 'If you can’t, be the tour guide: take the table to 2 places, or try 2 things shown on the front of the card.' },
-        hint: { vi: 'Ví dụ: bún bò Huế, mì Quảng, hủ tiếu Mỹ Tho, bánh canh Trảng Bàng.', en: 'For example: bún bò Huế, mì Quảng, hủ tiếu Mỹ Tho, bánh canh Trảng Bàng.' },
+        topic: 'Món ăn',
+        q: { vi: "Bạn biết món nào có thể ăn ở Sài Gòn và gắn với một vùng đất khác? Cùng thử kể tên ba món.", en: "Which dishes can you eat in Sài Gòn that are associated with another region? Try naming three together." },
+        act: { vi: "Cùng ghép một thực đơn tưởng tượng từ những món vừa kể.", en: "Put together an imaginary menu with the dishes you just named." },
+        prompt: { vi: 'Ví dụ: bún bò Huế, mì Quảng, hủ tiếu Mỹ Tho, bánh canh Trảng Bàng.', en: 'For example: bún bò Huế, mì Quảng, Mỹ Tho noodle soup, Trảng Bàng thick noodle soup.' },
       },
     },
     'dn-c3': {
       local: {
+        topic: 'Món ăn',
         q: { vi: 'Hãy phân biệt cao lầu và mì Quảng, và so sánh mì Quảng quê mình với thành phố hiện tại bạn đang sống khác nhau gì.', en: 'Tell cao lầu from mì Quảng, then compare the mì Quảng back home with the one in the city where you live now.' },
-        act: { vi: 'Vòng tròn: Lần lượt kể nguyên liệu của Mì Quảng. Ai làm vòng tròn dừng lại sẽ dẫn người lớn tuổi nhất đi ăn Mì Quảng!', en: 'Round the circle: name the ingredients of mì Quảng one by one. Whoever breaks the chain takes the eldest out for mì Quảng!' },
-        hint: { vi: 'Cao lầu là món riêng của Hội An, sợi vàng và dai, ăn gần như khô; mì Quảng sợi to, bản dẹt, chan ít nước dùng.', en: 'Cao lầu belongs to Hội An: chewy golden noodles served almost dry. Mì Quảng has wide flat noodles with a little broth.' },
+        act: { vi: "Cùng kể vài nguyên liệu bạn nhớ trong một tô mì Quảng.", en: "Share a few ingredients you remember from a bowl of mì Quảng." },
+        prompt: { vi: 'Cao lầu là món riêng của Hội An, sợi vàng và dai, ăn gần như khô; mì Quảng sợi to, bản dẹt, chan ít nước dùng.', en: 'Cao lầu belongs to Hội An: chewy golden noodles served almost dry. Mì Quảng has wide flat noodles with a little broth.' },
       },
       visitor: {
-        q: { vi: 'Bãi biển đẹp nhất hành tinh là bãi biển nào?', en: 'Which beach is the most beautiful on the planet?' },
-        act: { vi: 'Nếu bạn trả lời sai, bạn phải tập nói giọng miền Trung trong vòng 10 phút, nếu bạn nói không giống, bạn sẽ phải rửa chén/dọn dẹp cho vòng tròn.', en: 'Wrong answer: speak with a Central accent for 10 minutes. If it doesn’t sound right, you wash up or tidy up for the circle.' },
-        hint: { vi: 'Bãi biển Mỹ Khê, thuộc dải bờ biển Đà Nẵng được tạp chí Forbes giới thiệu năm 2005 dưới tên “China Beach”.', en: 'Mỹ Khê Beach, part of the Đà Nẵng coastline that Forbes featured in 2005 as “China Beach”.' },
+        topic: 'Địa danh',
+        q: { vi: 'Bãi biển nào của Đà Nẵng từng được tạp chí Forbes giới thiệu trong nhóm những bãi biển quyến rũ nhất hành tinh?', en: 'Which beach in Đà Nẵng was featured by Forbes among the most attractive beaches on the planet?' },
+        act: { vi: "Tưởng tượng cả nhà đang ở Mỹ Khê. Bạn muốn nghe, ngắm hay làm gì ở biển?", en: "Imagine the family is at Mỹ Khê. What would you like to hear, see or do by the sea?" },
+        answer: { vi: "Bãi biển Mỹ Khê ở Đà Nẵng.", en: "Mỹ Khê Beach in Đà Nẵng." },
       },
     },
     'hue-c1': {
@@ -82,124 +83,157 @@
             'Bottom right: A bowl of red broth with white noodles, sliced meat and herbs.',
           ],
         },
-        q: { vi: 'Hãy quan sát mặt bìa lá bài, nếu đoán đúng hết bạn có quyền búng trán nguyên vòng tròn.', en: 'Look closely at the cover of the card and guess what its photos show. Get them all right and you may flick the whole circle’s foreheads.' },
-        act: { vi: 'Nếu đoán không đúng trên 4 cái, bạn hãy kể về kỷ niệm đau buồn với người bạn từng thương thầm nhớ trộm với 1 địa điểm trên.', en: 'If you miss more than 4, tell a sad memory with someone you once secretly loved, at one of the places above.' },
+        topic: 'Địa danh',
+        q: { vi: "Mở mặt bìa và chọn một trong tám khung ảnh. Bạn đoán đó là địa danh hay món ăn nào?", en: "Open the cover and choose one of the eight photos. Which landmark or dish do you think it shows?" },
+        act: { vi: "Cùng chọn một ảnh khiến bạn muốn ghé Huế và kể điều bạn muốn xem hoặc thử.", en: "Choose a photo that makes you want to visit Huế and share something you would like to see or try." },
+        prompt: { vi: "Chú ý hình dáng, màu sắc hoặc chi tiết trong ảnh để cùng đoán.", en: "Use the shapes, colours or details in the photo to guess together." },
       },
       visitor: {
-        q: { vi: 'Hãy đọc danh sách sau sao cho không ai nghe và không ai thấy rồi diễn tả cho mọi người đoán được.', en: 'Read the list below so that nobody hears or sees it, then act it out until everyone guesses.' },
+        topic: 'Món ăn',
+        q: { vi: "Chọn một món trong danh sách bí mật rồi diễn tả để cả nhà cùng đoán.", en: "Choose one dish from the secret list and act it out for the family to guess." },
+        act: { vi: "Cùng kể tên một món Huế bạn muốn thử. Ai thích có thể diễn tả thêm một món.", en: "Share one Huế dish you would like to try. Anyone who wants to can act out another dish." },
         secret: { vi: ['Bánh bột lọc', 'Cơm hến', 'Bánh ép'], en: ['Bánh bột lọc (tapioca dumplings)', 'Cơm hến (baby clam rice)', 'Bánh ép (pressed crispy cake)'] },
       },
     },
     'ct-c4': {
       local: {
-        q: { vi: 'Kể tên đặc sản, điểm nổi bật từ Cần Thơ, Hậu Giang và Sóc Trăng.', en: 'Name specialities and highlights of Cần Thơ, Hậu Giang and Sóc Trăng.' },
-        act: { vi: 'Nếu bạn kể được tất cả 3 tỉnh thành, bạn có thể kể 3 điểm xấu của người bên phải, còn nếu không thì người bên phải có quyền kể 3 điểm xấu của bạn.', en: 'Covered all 3? You may name 3 flaws of the person on your right. If not, they get to name 3 of yours.' },
+        topic: 'Món ăn',
+        q: { vi: "Kể tên một món hoặc một nơi bạn nhớ ở Cần Thơ, Hậu Giang hay Sóc Trăng.", en: "Name a dish or a place you remember in Cần Thơ, Hậu Giang or Sóc Trăng." },
+        act: { vi: "Cùng chọn một điểm cho chuyến dạo miền Tây trong tưởng tượng.", en: "Choose a stop together for an imaginary trip around the Mekong Delta." },
+        prompt: { vi: "Bạn có thể nghĩ đến một món ăn, khu chợ hoặc cảnh sông nước.", en: "Think of a dish, a market or a riverside scene." },
       },
       visitor: {
-        q: { vi: 'Vòng tròn chia thành 2 đội, mỗi đội lần lượt kể nguyên liệu thành phần trong lẩu mắm.', en: 'Split the circle into 2 teams; take turns naming the ingredients of lẩu mắm (fermented fish hotpot).' },
-        act: { vi: 'Team nào thua phải dẫn team còn lại đi ăn lẩu mắm.', en: 'The losing team treats the other team to lẩu mắm.' },
+        topic: 'Món ăn',
+        q: { vi: "Theo bạn, một nồi lẩu mắm có những nguyên liệu gì?", en: "What ingredients would you put in a lẩu mắm hotpot?" },
+        act: { vi: "Cùng ghép một nồi lẩu mắm tưởng tượng. Ai muốn góp một nguyên liệu.", en: "Build an imaginary lẩu mắm hotpot together. Anyone who wants to can add an ingredient." },
       },
     },
     'bn-c2': {
       local: {
-        q: { vi: 'Ngôi làng nào từ xưa nổi tiếng với nghề nấu rượu truyền thống, gắn với giai thoại “rượu tiến vua” và câu nói “vua biết mặt, chúa biết tên”?', en: 'Which village has long been famous for its traditional rice wine, linked to the tale of “wine offered to the king” and the saying “known by face to the king, by name to the lords”?' },
-        act: { vi: 'Không biết? Chuyển lượt quanh vòng tròn. Ai trả lời đúng, bạn phải đút người đó ăn!', en: 'Don’t know? Pass it round the circle. Whoever gets it right, you feed them a bite!' },
-        hint: { vi: 'Làng Vân (Vân Hà, Việt Yên, Bắc Giang cũ) với rượu làng Vân.', en: 'Vân village (Vân Hà, Việt Yên, formerly Bắc Giang) and its làng Vân rice wine.' },
+        topic: 'Văn hóa',
+        q: { vi: 'Ở vùng Kinh Bắc, làng nào nổi tiếng với thứ rượu truyền thống được gọi là “rượu tiến vua”?', en: 'Which Kinh Bắc village is known for the traditional rice wine described as “wine offered to the king”?' },
+        act: { vi: "Cùng thử nói một lời mời khách thân tình theo cách nhà mình.", en: "Share a friendly way your family welcomes a guest." },
+        answer: { vi: 'Làng Vân (Vân Hà, Việt Yên, Bắc Giang cũ) với rượu làng Vân.', en: 'Vân village (Vân Hà, Việt Yên, formerly Bắc Giang) and its làng Vân rice wine.' },
       },
       visitor: {
-        q: { vi: '“Yêu nhau cởi áo ối à trao nhau\nVề nhà dối rằng cha dối mẹ a ối a\nRằng a ối a là qua cầu\nTình tình tình gió bay\nTình tình tình gió bay.”\nBài hát này thuộc thể loại gì?', en: '“Yêu nhau cởi áo ối à trao nhau\nVề nhà dối rằng cha dối mẹ a ối a\nRằng a ối a là qua cầu\nTình tình tình gió bay\nTình tình tình gió bay.”\nWhat kind of song is this?' },
-        act: { vi: 'Nếu bạn không trả lời được, bạn và 2 người nhỏ tuổi nhất phải hát bài Bắc Bling của Hòa Minzy.', en: 'Can’t answer? You and the 2 youngest sing “Bắc Bling” by Hòa Minzy.' },
-        hint: { vi: 'Dân ca quan họ Bắc Ninh (bài “Qua cầu gió bay”).', en: 'Bắc Ninh quan họ folk song (“Qua cầu gió bay”).' },
+        topic: 'Văn hóa',
+        q: { vi: 'Bài “Qua cầu gió bay” có câu “Yêu nhau cởi áo ối à trao nhau”. Bài này thuộc thể loại dân ca nào?', en: '“Qua cầu gió bay” includes the line “Yêu nhau cởi áo ối à trao nhau”. What type of folk song is it?' },
+        act: { vi: "Ai muốn có thể ngân nga một câu quan họ hoặc kể tên một làn điệu mình nhớ.", en: "Anyone who wants to can hum a line of quan họ or name a tune they remember." },
+        answer: { vi: 'Dân ca quan họ Bắc Ninh (bài “Qua cầu gió bay”).', en: 'Bắc Ninh quan họ folk song (“Qua cầu gió bay”).' },
       },
     },
     'ag-c4': {
       local: {
+        topic: 'Văn hóa',
         q: { vi: '“An Giang – xứ sở thần tiên” gắn với nhiều câu chuyện tâm linh. Vì sao lại có câu nói này?', en: '“An Giang, land of immortals” is tied to many spiritual tales. Why do people say this?' },
-        act: { vi: 'Lần lượt kể một điều bạn biết hoặc đã nghe về An Giang. Ai không kể được sẽ phải đăng story khen một người trong nhà với nội dung do cả vòng duyệt trước.', en: 'Take turns sharing something you know or have heard about An Giang. Whoever runs out posts a story praising a family member, wording approved by the circle.' },
+        act: { vi: "Cùng chia sẻ một địa danh, lễ hội hoặc câu chuyện về An Giang mà bạn muốn tìm hiểu thêm.", en: "Share a place, a festival or a story about An Giang that you would like to explore." },
+        prompt: { vi: "Bạn có thể bắt đầu từ một nơi, một lễ hội hoặc một câu chuyện từng nghe.", en: "Start with a place, a festival or a story you have heard." },
       },
       visitor: {
-        q: { vi: 'Theo bạn, An Giang có những món đặc sản nào? Kể tên một món mà bạn muốn thử nhất! Đồng thời hãy phân biệt cơm tấm Long Xuyên và cơm tấm nơi bạn ở có gì khác nhau cho mọi người cùng nghe nhé!', en: 'Which specialities does An Giang have? Name the one you most want to try! Then tell everyone how Long Xuyên broken rice differs from the one where you live.' },
+        topic: 'Món ăn',
+        q: { vi: "Kể tên một đặc sản An Giang bạn muốn thử. Nếu đã ăn cơm tấm Long Xuyên, bạn nhớ nhất điểm gì?", en: "Name one An Giang speciality you would like to try. If you have tried Long Xuyên broken rice, what do you remember most?" },
+        act: { vi: "Cùng chọn một món cho chuyến khám phá ẩm thực An Giang trong tưởng tượng.", en: "Choose a dish together for an imaginary food trip around An Giang." },
       },
     },
     'dl-c2': {
       local: {
+        topic: 'Địa danh',
         q: { vi: '“Hàng vạn cột đá hình lục giác, hình vuông hoặc tròn xếp khít lên nhau như những chiếc đĩa hay tổ ong khổng lồ vươn ra biển” đang miêu tả địa danh nào?', en: '“Thousands of hexagonal, square or round stone columns packed together like giant plates or a honeycomb reaching into the sea”: which place is this?' },
-        act: { vi: 'Trả lời sai? Gọt trái cây hoặc chuẩn bị món ăn nhẹ cho mọi người!', en: 'Wrong? Peel some fruit or make a snack for everyone!' },
-        hint: { vi: 'Gành Đá Đĩa (Phú Yên cũ, nay thuộc Đắk Lắk).', en: 'Gành Đá Đĩa, in the former Phú Yên Province, now part of Đắk Lắk.' },
+        act: { vi: "Dùng tay làm động tác sóng vỗ hoặc kể một chi tiết bạn muốn ngắm ở ghềnh đá.", en: "Use your hands to mimic a wave or share a detail you would like to see at the rocky shore." },
+        answer: { vi: 'Gành Đá Đĩa (Phú Yên cũ, nay thuộc Đắk Lắk).', en: 'Gành Đá Đĩa, in the former Phú Yên Province, now part of Đắk Lắk.' },
       },
       visitor: {
-        q: { vi: 'Ở Đắk Lắk, một gia đình người ... vừa chào đón một em bé. Đố bạn: theo phong tục mẫu hệ, em bé sẽ mang họ của ai — bố hay mẹ?', en: 'In Đắk Lắk, a “…” family has just welcomed a baby. Under the matrilineal custom, whose family name does the baby take: the father’s or the mother’s?' },
-        act: { vi: 'Nếu trả lời đúng thì hãy điền vào ... là người gì?', en: 'If you got it right, fill in the “...”: which people is it?' },
-        hint: { vi: 'Họ mẹ. Chỗ trống có thể là người Ê Đê hoặc M’nông, các dân tộc theo chế độ mẫu hệ.', en: 'The mother’s. The blank can be the Ê Đê or M’nông, peoples with matrilineal customs.' },
+        topic: 'Văn hóa',
+        q: { vi: "Theo phong tục mẫu hệ của người Ê Đê ở Đắk Lắk, em bé thường mang họ của ai trong gia đình?", en: "Under the matrilineal custom of the Ê Đê in Đắk Lắk, whose family name does a child usually take?" },
+        act: { vi: "Ai muốn có thể kể về một cách gọi thân thương hoặc lời chúc dành cho em bé ở nhà mình.", en: "Anyone who wants to can share a pet name or a good wish for a new baby in their family." },
+        answer: { vi: "Em bé thường mang họ mẹ.", en: "The child usually takes the mother’s family name." },
       },
     },
     'nb-c2': {
       local: {
-        q: { vi: '“Ở vùng đất này có một loại hình nghệ thuật dân gian gắn với trống và múa, thường xuất hiện trong các lễ hội lớn. Bạn có biết tên gọi của nó không?”', en: 'This land has a folk art of drums and dance, often seen at big festivals. Do you know its name?' },
-        act: { vi: 'Cả nhà tìm hiểu về màn trình diễn này.\nTập vỗ tay theo nhịp trống trong 15s.', en: 'Look the performance up together, then clap along to the drum beat for 15 seconds.' },
+        topic: 'Văn hóa',
+        q: { vi: "Khi nghe tiếng trống trong một lễ hội, bạn nhớ tới điệu múa, hình ảnh hay kỷ niệm nào?", en: "When you hear drums at a festival, what dance, scene or memory comes to mind?" },
+        act: { vi: "Ngồi tại chỗ, cùng thử một nhịp trống bằng cách vỗ tay hoặc gõ nhẹ ngón tay.", en: "While seated, try making a drum rhythm together with a clap or a gentle finger tap." },
+        prompt: { vi: "Có thể kể về một lễ hội ở Ninh Bình hoặc một dịp vui gần nhà.", en: "Think of a festival in Ninh Bình or a celebration near home." },
       },
       visitor: {
-        q: { vi: '“Thuyền con soi bóng dặm ngàn núi sông.\nMây trời xa cũng chung dòng thế gian.”\nĐó là đâu?', en: '“A little boat mirrors a thousand miles of mountains and rivers.\nThe far-off clouds share the same stream of the world.”\nWhere is this?' },
-        act: { vi: 'Chọn 2 người đóng vai “người chèo đò”. Trong 45 giây, mỗi người phải miêu tả cảnh vật xung quanh để cả nhà tưởng tượng đang ngồi trên thuyền. Ai miêu tả hay hơn được cả nhà khiêng kiệu đi một vòng.', en: 'Pick 2 people to play “boat rowers”. In 45 seconds each describes the scenery so the family feels they are on the boat. The better one gets carried around like royalty.' },
+        topic: 'Địa danh',
+        q: { vi: "“Thuyền con soi bóng dặm ngàn núi sông.\nMây trời xa cũng chung dòng thế gian.”\nHai câu này gợi bạn nhớ tới cảnh sông núi nào ở Ninh Bình?", en: "“A little boat mirrors a thousand miles of mountains and rivers.\nThe far-off clouds share the same stream of the world.”\nWhat riverside scene in Ninh Bình do these lines bring to mind?" },
+        act: { vi: "Tưởng tượng cả nhà đang ngồi trên thuyền. Ai muốn góp một điều mình nhìn thấy hoặc nghe thấy.", en: "Imagine the family is on a boat. Anyone who wants to can share something they see or hear." },
+        prompt: { vi: 'Quần thể danh thắng Tràng An (hoặc Tam Cốc – Bích Động), Ninh Bình.', en: 'Tràng An Scenic Landscape Complex (or Tam Cốc – Bích Động), Ninh Bình.' },
       },
     },
     'pt-c2': {
       local: {
+        topic: 'Văn hóa',
         q: { vi: '“Có một loại hát đối đáp rất mộc mạc, thường vang lên vào mùa xuân, được UNESCO công nhận. Đó là gì?”', en: 'A simple call-and-response singing heard every spring, recognised by UNESCO. What is it?' },
-        act: { vi: 'Cả nhà cùng tìm 1 đoạn hát này và tập hát theo đúng 1 câu.', en: 'Find a clip of it together and learn to sing one line.' },
-        hint: { vi: 'Hát Xoan Phú Thọ (di sản UNESCO).', en: 'Xoan singing of Phú Thọ (UNESCO heritage).' },
+        act: { vi: "Cùng nói một lời chúc xuân. Ai muốn có thể đáp lại bằng một lời chúc khác.", en: "Share a spring greeting. Anyone who wants to can reply with a greeting of their own." },
+        answer: { vi: 'Hát Xoan Phú Thọ (di sản UNESCO).', en: 'Xoan singing of Phú Thọ (UNESCO heritage).' },
       },
       visitor: {
-        q: { vi: '“Có một hồ nước lớn nằm giữa núi, mùa nước dâng trông như biển, mùa cạn lộ ra những tảng đá kỳ lạ. Tên hồ là gì?”', en: 'A large lake among the mountains looks like a sea when the water is high and shows strange rocks when it is low. What is it called?' },
-        act: { vi: 'Mỗi người kể một kỷ niệm đi chơi (riêng hoặc chung) mà “không ngờ nơi đó lại đẹp/lạ đến thế”. Người có câu chuyện khiến cả nhà ngạc nhiên nhất được quyền chọn địa điểm đi chơi tiếp theo.', en: 'Everyone shares a trip (alone or together) where “I never thought it would be so beautiful or strange”. The most surprising story picks the next outing.' },
+        topic: 'Địa danh',
+        q: { vi: "Hồ thủy điện lớn nào trên sông Đà nằm ở khu vực Hòa Bình của tỉnh Phú Thọ?", en: "Which large hydroelectric reservoir on the Đà River lies in the Hòa Bình area of Phú Thọ Province?" },
+        act: { vi: "Tưởng tượng cả nhà đang ngắm lòng hồ. Bạn muốn kể chi tiết nào cho người ở nhà?", en: "Imagine the family looking out over the reservoir. What detail would you tell someone back home about?" },
+        answer: { vi: "Hồ Hòa Bình, còn gọi là hồ thủy điện Hòa Bình.", en: "Hòa Bình Lake, also known as the Hòa Bình hydroelectric reservoir." },
       },
     },
     'qng-c2': {
       local: {
+        topic: 'Món ăn',
         q: { vi: '“Món don là món gì?”', en: 'What is “món don”?' },
-        act: { vi: 'Ai trả lời chậm nhất phải rửa bát bữa ăn hôm nay.', en: 'The slowest to answer washes the dishes today.' },
-        hint: { vi: 'Món nấu từ con don, loài giống hến nhỏ ở sông Trà Khúc, thường ăn kèm bánh tráng.', en: 'A dish of don, a tiny clam-like shellfish from the Trà Khúc river, usually eaten with toasted rice paper.' },
+        act: { vi: "Ai muốn có thể diễn tả cách ăn món don bằng động tác tay để cả nhà đoán.", en: "Anyone who wants to can mime eating món don with hand gestures for the family to guess." },
+        answer: { vi: 'Món nấu từ con don, loài giống hến nhỏ ở sông Trà Khúc, thường ăn kèm bánh tráng.', en: 'A dish of don, a tiny clam-like shellfish from the Trà Khúc river, usually eaten with toasted rice paper.' },
       },
       visitor: {
-        q: { vi: '“Lý Sơn là một đảo nhỏ ngoài khơi Quảng Ngãi, nổi tiếng với tỏi và đất núi lửa đen. Ai có tiềm năng là người đánh bắt cá giỏi nhất?”', en: '“Lý Sơn is a small island off Quảng Ngãi, famous for garlic and black volcanic soil. Who has what it takes to be the best fisher?”' },
-        act: { vi: 'Mỗi người kể 1 kỹ năng đặc biệt của thành viên này mà mọi người rất trân trọng.', en: 'Everyone names one special skill of that person that the family truly values.' },
+        topic: 'Văn hóa',
+        q: { vi: "Nếu tới Lý Sơn, bạn muốn tìm hiểu nghề đi biển hay chuyện trồng tỏi? Vì sao?", en: "If you visited Lý Sơn, would you be more curious about fishing or growing garlic? Why?" },
+        act: { vi: "Cùng nghĩ một điều muốn hỏi người đi biển hoặc người trồng tỏi ở Lý Sơn.", en: "Think of a question you would ask a fisher or a garlic grower on Lý Sơn." },
+        prompt: { vi: "Có thể hỏi về một công việc trong ngày hoặc điều họ thích ở nghề mình.", en: "You could ask about part of their day or what they enjoy about their work." },
       },
     },
     'qn-c2': {
       local: {
+        topic: 'Nét đẹp',
         q: { vi: '“Nếu phải chọn một hình ảnh để đại diện cho con người nơi đây, bạn sẽ chọn hình ảnh nào?”', en: 'If you had to pick one image to stand for the people here, what would it be?' },
-        act: { vi: 'Người nói từ khiến cả nhà đồng ý nhất được quyền chọn bài hát cả nhà cùng hát.', en: 'Whoever’s word the family agrees with most picks a song for everyone to sing.' },
+        act: { vi: "Cùng ghép các hình ảnh vừa kể thành một tấm bưu thiếp tưởng tượng về Quảng Ninh.", en: "Put the images you shared together into an imaginary postcard from Quảng Ninh." },
+        prompt: { vi: "Thử nghĩ tới một công việc, khung cảnh hoặc cử chỉ bạn nhớ.", en: "Think of an occupation, a scene or a gesture you remember." },
       },
       visitor: {
-        q: { vi: '“Món hải sản có lớp vỏ cứng, thịt ngọt, thường được hấp hoặc nướng, rất nổi tiếng ở vùng vịnh. Tên gọi của món này là gì?”', en: 'A hard-shelled seafood with sweet meat, usually steamed or grilled, famous around the bay. What is it called?' },
-        act: { vi: 'Người kể ra được tên đúng và nhanh nhất sẽ được miễn việc nhà hôm nay.', en: 'The first to name it correctly is excused from chores today.' },
+        topic: 'Món ăn',
+        q: { vi: "Kể tên một loại hải sản vỏ cứng bạn muốn thử khi ghé vịnh Hạ Long.", en: "Name one shelled seafood you would like to try on a visit to Hạ Long Bay." },
+        act: { vi: "Cùng nói một cách chế biến cả nhà muốn thử với món vừa kể.", en: "Share one way the family would like to prepare the seafood you just named." },
+        prompt: { vi: 'Cua biển, ghẹ, tôm hùm hoặc bề bề (tôm tít) — những đặc sản hải sản nổi tiếng vùng vịnh Hạ Long, Quảng Ninh.', en: 'Sea crab, blue swimmer crab, lobster or mantis shrimp — famous seafood specialities of Hạ Long Bay, Quảng Ninh.' },
       },
     },
     'qt-c2': {
       local: {
-        q: { vi: '“Các hang động ở Phong Nha - Kẻ Bàng tổng chiều dài khoảng hơn 80 km nhưng các nhà thám hiểm hang động Anh và Việt Nam mới chỉ thám hiểm ... km”', en: '“The caves of Phong Nha – Kẻ Bàng are over about 80 km long in total, but British and Vietnamese cavers have explored only ... km”' },
-        act: { vi: 'Người nói đoán đúng được cả nhà đấm lưng cho.', en: 'Whoever guesses the number gets a back rub from the family.' },
-        hint: {
-          vi: '259 km đã được khảo sát trong 473 hang thuộc Vườn quốc gia Phong Nha – Kẻ Bàng, theo tổng hợp đến năm 2026. Mốc hơn 80 km là số liệu của riêng hệ thống động Phong Nha trong tài liệu trước đây. Nguồn: Ban Quản lý Vườn quốc gia Phong Nha – Kẻ Bàng, “Kết quả khảo sát hang động khu vực Phong Nha – Kẻ Bàng”.',
-          en: 'By 2026, surveys covered 259 km across 473 caves in Phong Nha – Kẻ Bàng National Park. The older figure of over 80 km refers to the Phong Nha cave system alone. Source: Phong Nha – Kẻ Bàng National Park Management Board, “Cave survey results for the Phong Nha – Kẻ Bàng area”.',
+        topic: 'Địa danh',
+        q: { vi: 'Tính đến năm 2026, khoảng bao nhiêu kilômét hang động đã được khảo sát ở Phong Nha – Kẻ Bàng?', en: 'By 2026, roughly how many kilometres of caves had been surveyed at Phong Nha – Kẻ Bàng?' },
+        act: { vi: "Tưởng tượng cả nhà đang thám hiểm hang động. Ai muốn góp một chi tiết mình tò mò quan sát.", en: "Imagine the family exploring a cave. Anyone who wants to can share one detail they would look for." },
+        answer: {
+          vi: 'Khoảng 259 km qua 473 hang, theo số liệu khảo sát năm 2026.',
+          en: 'About 259 km across 473 caves, based on figures reported in 2026.',
         },
       },
       visitor: {
+        topic: 'Văn hóa',
         q: { vi: 'Vĩ tuyến 17 ngày và đêm là một bộ phim kinh điển trong thời kỳ kháng chiến chống Mỹ. Bối cảnh phim diễn ra ở đâu?', en: '“Vĩ tuyến 17 ngày và đêm” (The 17th Parallel, Day and Night) is a classic film of the resistance war against the US. Where is it set?' },
-        act: { vi: 'Chơi 1 vòng game Bắc cầu nối chữ, người thắng cuối cùng sẽ được…', en: 'Play a round of word chain; the final winner gets…' },
-        hint: { vi: 'Đôi bờ sông Bến Hải (cầu Hiền Lương), Quảng Trị.', en: 'Both banks of the Bến Hải river (Hiền Lương bridge), Quảng Trị.' },
+        act: { vi: "Cùng nối một câu chuyện tưởng tượng bắt đầu bằng “Bên dòng Bến Hải…”.", en: "Build an imaginary story together that starts with “By the Bến Hải River…”." },
+        answer: { vi: 'Đôi bờ sông Bến Hải (cầu Hiền Lương), Quảng Trị.', en: 'Both banks of the Bến Hải river (Hiền Lương bridge), Quảng Trị.' },
       },
     },
     'sl-c2': {
       local: {
+        topic: 'Văn hóa',
         q: { vi: '“Người Thái có một điệu múa vòng tròn rất vui, thường nhảy trong các ngày lễ hội. Tên điệu múa là gì?”', en: 'The Thái people have a joyful circle dance for festival days. What is it called?' },
-        act: { vi: 'Cả nhà cùng đứng dậy tập 1 động tác xòe đơn giản. Ai làm đúng và vui nhất được quyền “ban rượu cần” (nước lọc) cho mọi người theo nghi thức vui.', en: 'Stand up and learn one simple xòe step. The best and happiest dancer gets to “serve rượu cần” (water) to everyone in a playful ritual.' },
-        hint: { vi: 'Múa xòe (Nghệ thuật Xòe Thái, UNESCO ghi danh năm 2021).', en: 'Xòe dance (the Art of Xòe Thái, UNESCO-listed in 2021).' },
+        act: { vi: "Ngồi tại chỗ, cùng thử một động tác tay hoặc một nhịp nhẹ gợi nhớ điệu xòe.", en: "While seated, try a hand movement or a gentle rhythm inspired by the xòe dance." },
+        answer: { vi: 'Múa xòe (Nghệ thuật Xòe Thái, UNESCO ghi danh năm 2021).', en: 'Xòe dance (the Art of Xòe Thái, UNESCO-listed in 2021).' },
       },
       visitor: {
+        topic: 'Địa danh',
         q: { vi: '“Có một cao nguyên nổi tiếng với đồi chè, rừng thông và mùa hoa ban trắng xóa. Tên cao nguyên là gì?”', en: 'A plateau famous for tea hills, pine forests and a season of white ban flowers. What is it called?' },
-        act: { vi: 'Mỗi người kể một kỷ niệm đi chơi mà quên mang một thứ quan trọng. Người có câu chuyện hài nhất được quyền chọn địa điểm đi chơi tiếp theo.', en: 'Everyone tells of a trip where they forgot something important. The funniest story picks the next outing.' },
-        hint: { vi: 'Cao nguyên Mộc Châu.', en: 'The Mộc Châu plateau.' },
+        act: { vi: "Cùng kể một điều bạn muốn ngắm nếu cả nhà đi Mộc Châu.", en: "Share something you would like to see if the family visited Mộc Châu." },
+        answer: { vi: 'Cao nguyên Mộc Châu.', en: 'The Mộc Châu plateau.' },
       },
     },
   };
@@ -219,14 +253,22 @@
 
   function questionFor(card, role = roleOf(card)) { return has(card) && entry(card, role) ? pick(entry(card, role).q) : null; }
   function question(card) { return questionFor(card); }
-  function hintFor(card, role = roleOf(card)) { return has(card) && entry(card, role)?.hint ? pick(entry(card, role).hint) : ''; }
+  function topicFor(card, role = roleOf(card)) {
+    return has(card) ? entry(card, role)?.topic : null;
+  }
+  function guidanceFor(card, role = roleOf(card)) {
+    if (!has(card)) return null;
+    const data = entry(card, role);
+    const text = pick(data?.answer || data?.prompt);
+    return text ? { text, label: T(data.answer ? 'canva.answer' : 'canva.conversationPrompt') } : null;
+  }
   function secretFor(card, role = roleOf(card)) { return has(card) && entry(card, role)?.secret ? pick(entry(card, role).secret) : null; }
   const coverDescriptionsFor = (card, role = roleOf(card)) => (has(card) && entry(card, role)?.coverDescriptions && pick(entry(card, role).coverDescriptions)) || [];
   const coverDescriptions = card => coverDescriptionsFor(card);
-  // The Canva challenge for the chosen side, or null (then the card's own activities are used).
+  // The Canva activity for the chosen side.
   function activityFor(card, role = roleOf(card)) {
     if (!has(card) || !entry(card, role).act) return null;
-    return { text: pick(entry(card, role).act), vi: entry(card, role).act.vi, role, kind: T('canva.challenge', { role: T(ROLE_KEY[role]) }) };
+    return { text: pick(entry(card, role).act), vi: entry(card, role).act.vi, role, kind: T('canva.roleActivity', { role: T(ROLE_KEY[role]) }) };
   }
   const activity = card => activityFor(card);
 
@@ -240,6 +282,7 @@
   function setRole(card, role) {
     if (!ROLES.includes(role) || roleOf(card) === role) return;
     roles.set(card.id, role);
+    window.FolkAudio?.playOptionTap?.();
     if (typeof window.onCanvaRoleChange === 'function') window.onCanvaRoleChange(card);
     render(card);
     window.GoiVietCardTable?.render(card);
@@ -269,6 +312,19 @@
       wrap.append(button);
     });
     return wrap;
+  }
+
+  function triggerCanvaVerdict(card, outcome, btn) {
+    if (state.activeCard !== card || !setCardOutcome(outcome)) return;
+    const row = btn.closest('.canva-verdict-row');
+    if (row) {
+      row.querySelectorAll('.canva-verdict-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.canvaVerdict === outcome));
+      });
+    }
+    if (typeof announceSR === 'function') {
+      announceSR(T(outcome === 'correct' ? 'canva.verdictRightSR' : 'canva.verdictWrongSR'));
+    }
   }
 
   // Shows (or removes) the Canva question face. Called by renderActiveCard and after a language change.
@@ -311,16 +367,37 @@
       box.append(toggle, list);
       bottom.append(box);
     }
-    const extras = el('div', 'canva-card-extras');
-    if (data.hint) {
+    const guidance = guidanceFor(card);
+    if (guidance) {
+      const extras = el('div', 'canva-card-extras');
       const details = el('details', 'canva-hint');
-      details.append(el('summary', '', T('canva.hint')), el('p', '', pick(data.hint)));
+      details.append(el('summary', '', guidance.label), el('p', '', guidance.text));
       extras.append(details);
+      bottom.append(extras);
     }
-    if (extras.childElementCount) bottom.append(extras);
+
     const actions = el('div', 'canva-card-actions');
-    actions.append(el('span', 'canva-card-note', T(activity(card) ? 'canva.openNote' : 'canva.openNoteOwn')));
-    const open = el('button', 'btn-lg btn-teal canva-open', T('canva.open'));
+    if (data.answer && window.GoiVietPlayMode?.isFestive()) {
+      const verdictRow = el('div', 'canva-verdict-row');
+      const label = el('span', 'canva-card-note', T('canva.verdictGroup'));
+      label.id = 'canvaVerdictLabel';
+      verdictRow.setAttribute('role', 'group');
+      verdictRow.setAttribute('aria-labelledby', label.id);
+      verdictRow.append(label);
+      for (const [outcome, key, cls] of [
+        ['correct', 'canva.verdictRight', 'is-right'],
+        ['wrong', 'canva.verdictWrong', 'is-wrong'],
+      ]) {
+        const btn = el('button', `canva-verdict-btn ${cls}`, T(key));
+        btn.type = 'button';
+        btn.dataset.canvaVerdict = outcome;
+        btn.setAttribute('aria-pressed', String(state.activeCardOutcome === outcome));
+        btn.addEventListener('click', () => triggerCanvaVerdict(card, outcome, btn));
+        verdictRow.append(btn);
+      }
+      actions.append(verdictRow);
+    }
+    const open = el('button', 'btn-lg btn-teal canva-open', T('canva.openActivity'));
     open.type = 'button';
     open.addEventListener('click', () => { if (typeof flipCardToBack === 'function') flipCardToBack(); });
     actions.append(open);
@@ -329,8 +406,5 @@
     return true;
   }
 
-  document.addEventListener('goiviet:langchange', () => {
-    if (typeof state !== 'undefined' && state.activeCard && has(state.activeCard)) render(state.activeCard);
-  });
-  window.GoiVietCanvaCards = { has, render, question, questionFor, hintFor, secretFor, activity, activityFor, coverDescriptions, coverDescriptionsFor, role: roleOf, cards: Object.keys(CARDS) };
+  window.GoiVietCanvaCards = { has, render, question, questionFor, topicFor, guidanceFor, secretFor, activity, activityFor, coverDescriptions, coverDescriptionsFor, role: roleOf, cards: Object.keys(CARDS) };
 })();

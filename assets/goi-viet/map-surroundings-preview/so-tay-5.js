@@ -756,14 +756,14 @@
         box.append(toggle, ol);
         canvaExtras.append(box);
       }
-      const hintText = cv.hintFor ? cv.hintFor(card, S.canvaRole) : '';
-      if (hintText) {
+      const guidance = cv.guidanceFor(card, S.canvaRole);
+      if (guidance) {
         const details = document.createElement('details');
         details.className = 'st-canva-hint';
         const summary = document.createElement('summary');
-        summary.textContent = T('canva.hint');
+        summary.textContent = guidance.label;
         const p = document.createElement('p');
-        p.textContent = hintText;
+        p.textContent = guidance.text;
         details.append(summary, p);
         canvaExtras.append(details);
       }
@@ -805,8 +805,7 @@
       result.dataset.tone = 'open';
       result.querySelector('.st-result-head').textContent = T('sotay.s2.open');
       const noteText = result.querySelector('.st-result-text');
-      const hasChallenge = Boolean(cv.activityFor ? cv.activityFor(card, S.canvaRole) : cv.activity(card));
-      noteText.textContent = T(hasChallenge ? 'canva.openNote' : 'canva.openNoteOwn');
+      noteText.textContent = T('canva.openNoteOwn');
       noteText.hidden = false;
     } else if (S.revealed) {
       const right = S.answer === card.correctIndex;
@@ -839,6 +838,7 @@
     $('.st-front-error').hidden = true;
     syncOptions();
     tasks();
+    window.FolkAudio?.playOptionTap?.();
   }
   function optionKeys(event, i) {
     const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -862,6 +862,7 @@
     error.hidden = false;
     renderFront();
     tasks();
+    window.FolkAudio?.playPentatonicChime?.();
     ($('.st-option[tabindex="0"]') || $('[data-st-check]')).focus();
   }
   function check(asDontKnow) {
@@ -878,6 +879,9 @@
     S.revealed = true;
     S.asDontKnow = Boolean(asDontKnow);
     renderFront();
+    if (S.asDontKnow) window.FolkAudio?.playRevealLearn?.();
+    else if (S.answer === card.correctIndex) window.FolkAudio?.playAnswerCorrect?.(1);
+    else window.FolkAudio?.playAnswerWrong?.();
     restart($('.st-result'), 'is-popping');
     tasks();
     announce(`${$('.st-result-head').textContent} ${card.explanation || ''}`);
@@ -921,6 +925,7 @@
   }
   function unseal() {
     if (S.unsealed) return;
+    window.FolkAudio?.playUnsealLotus?.();
     const go = () => {
       S.unsealed = true;
       renderBack();
@@ -936,6 +941,7 @@
     const acts = activities(currentCard());
     S.actIdx = (S.actIdx + 1) % acts.length;
     renderBack();
+    window.FolkAudio?.playOptionTap?.();
     restart($('.st-activity-text'), 'is-popping');
   }
   function timerLabel() {
@@ -971,6 +977,8 @@
     if (!S.unsealed || S.finished) return;
     S.finished = how;
     stopTimer();
+    if (how === 'done') window.FolkAudio?.playCardComplete?.();
+    else window.FolkAudio?.playCardSkip?.();
     renderBack();
     restart($('.st-postmark'), 'is-stamping');
     punch(2);

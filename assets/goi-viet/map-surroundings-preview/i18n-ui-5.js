@@ -109,9 +109,11 @@
       'lang.en': 'English',
       'settings.subtitle': 'Âm thanh, giao diện và hiệu ứng.',
       'settings.sound': 'Âm thanh', 'settings.dark': 'Nền tối', 'settings.motion': 'Giảm chuyển động',
+      'settings.playMode': 'Hội làng rộn ràng',
       'settings.soundHint': 'Tiếng tàu và giai điệu dân gian.',
       'settings.darkHint': 'Sắc trầm dịu mắt khi khám phá.',
       'settings.motionHint': 'Tiết chế hiệu ứng và chuyển cảnh.',
+      'settings.playModeHint': 'Thêm dấu Lộc Văn Hóa và thử thách vui ngắn.',
       'settings.motionDevice': 'Đang theo cài đặt của thiết bị.'
       , 'ui.map.chuyen-luot-cho-thanh-vien': 'Chuyển lượt cho thành viên tiếp theo',
       'ui.map.doi-luot': 'Đổi lượt',
@@ -134,9 +136,12 @@
       'lang.en': 'English',
       'settings.subtitle': 'Sound, appearance and motion.',
       'settings.sound': 'Sound', 'settings.dark': 'Dark theme', 'settings.motion': 'Reduced motion',
+      'settings.playMode': 'Festive village mode',
       'settings.soundHint': 'Train sounds and folk melodies.',
       'settings.darkHint': 'Softer colours for your journey.',
       'settings.motionHint': 'Gentler effects and transitions.',
+      'settings.playModeHint': 'Adds Cultural Blessing stamps and short folk dares.',
+      'ui.settings.bat-tat-che-do-hoi-lang': 'Toggle Festive village mode',
       'settings.motionDevice': 'Following your device preference.',
       'offline.prepare': 'Prepare for offline use',
       'offline.again': 'Prepare offline bundle again',
@@ -665,7 +670,7 @@
       'table.forLocal': 'người địa phương', 'table.forVisitor': 'người nơi khác',
       'table.coverShow': 'Xem bìa lá bài', 'table.coverBack': 'Đặt bìa xuống', 'table.lookCover': '🔍 Xem mặt bìa',
       'canva.open': 'Mở thử thách →', 'canva.openNote': 'Trả lời xong, mở thử thách ở mặt gắn kết.',
-      'canva.openNoteOwn': 'Trả lời xong, mở hoạt động gắn kết.', 'canva.challenge': 'Thử thách · {role}'
+      'canva.openNoteOwn': 'Cùng trò chuyện rồi mở mặt Gắn kết khi sẵn sàng.', 'canva.challenge': 'Thử thách · {role}'
     },
     en: {
       'cards.drawLabel': 'Draw the {topic} card • {place}',
@@ -689,7 +694,7 @@
       'table.forLocal': 'locals', 'table.forVisitor': 'visitors',
       'table.coverShow': 'Show the card’s cover', 'table.coverBack': 'Put the cover back', 'table.lookCover': '🔍 Look at the cover',
       'canva.open': 'Open the challenge →', 'canva.openNote': 'Once answered, open the challenge on the connection face.',
-      'canva.openNoteOwn': 'Once answered, open the connection activity.', 'canva.challenge': 'Challenge · {role}'
+      'canva.openNoteOwn': 'Talk together and open the Connect face when you are ready.', 'canva.challenge': 'Challenge · {role}'
     }
   });
 
@@ -863,7 +868,6 @@
       'journeyControls.offline': ['Dùng khi không có mạng', 'Offline access'],
       'table.timerStart': ['Hẹn giờ 60 giây', '60s timer'],
       'table.timerStop': ['Dừng hẹn giờ', 'Stop timer'],
-      'table.timerRestart': ['Hẹn lại 60 giây', 'Restart 60s timer'],
       'table.recordMemory': ['Ghi kỷ niệm', 'Record a memory'],
       'table.recordAnotherMemory': ['Ghi thêm', 'Record another'],
       'table.backToActivity': ['Về hoạt động', 'Back to activity'],
@@ -1059,7 +1063,53 @@
       'sotay.s5.f6': ['Hoàng Sa, Trường Sa: mở Bưu điện biển đảo đọc thư, gửi lời nhắn và xem hải đồ.', 'Hoàng Sa and Trường Sa: open the Sea Post Office to read letters, send a note and view the chart.'],
       'sotay.s5.f7t': ['Về giữa · Góc nhìn', 'Re-centre · View'],
       'sotay.s5.f7': ['Kéo, phóng to, thu nhỏ, nghiêng hoặc xoay 3D.', 'Drag, zoom, tilt or rotate in 3D.'],
-      'sotay.s5.trip': ['Hành trình di sản', 'Heritage journey']
+      'sotay.s5.trip': ['Hành trình di sản', 'Heritage journey'],
+      // P5-10: two play modes, festive challenges and Canva host verdict sound buttons
+      'canva.verdictGroup': ['Chủ tọa chốt đáp án nếu cần', 'Optional host verdict'],
+      'canva.answer': ['Xem đáp án', 'See the answer'],
+      'canva.conversationPrompt': ['Gợi chuyện', 'Conversation starter'],
+      'canva.roleActivity': ['Gắn kết · {role}', 'Connect · {role}'],
+      'canva.openActivity': ['Mở hoạt động →', 'Open the activity →'],
+      'canva.verdictRight': ['Trúng rồi', 'Spot on'],
+      'canva.verdictWrong': ['Chưa trúng', 'Not quite'],
+      'canva.verdictRightSR': ['Chủ tọa xác nhận trả lời đúng!', 'Host marked the answer right!'],
+      'canva.verdictWrongSR': ['Chủ tọa chọn “Chưa trúng”. Có thể xem gợi ý hoặc mở hoạt động.', 'The host marked “Not quite”. You can check the hint or open the activity.'],
+      'table.gentleNote': ['Hoạt động tự nguyện, không chấm điểm.', 'Activities are optional and unscored.'],
+      'deck.feedback.check': ['Kiểm tra đáp án', 'Check answer'],
+      'deck.feedback.eliminate': ['Loại một đáp án sai', 'Rule out one wrong answer'],
+      'deck.feedback.eliminated': ['Đã loại phương án {letter}.', 'Option {letter} has been ruled out.'],
+      'deck.feedback.wrongChoice': ['Bạn chọn {chosen}. Đáp án đúng là {correct}.', 'You chose {chosen}. The correct answer is {correct}.'],
+      'deck.feedback.openActivity': ['Xem hoạt động gắn kết →', 'See the group activity →'],
+      'deck.feedback.openGentle': ['Mở hoạt động Sum vầy →', 'Open the gentle activity →'],
+      'deck.feedback.openDare': ['Xem thử thách Hội làng →', 'See the festive dare →'],
+      'deck.seal.title': ['Hoạt động gắn kết đang chờ', 'An activity to share'],
+      'deck.seal.hint': ['Chạm dấu sen để mở hoạt động cùng cả nhà.', 'Tap the lotus seal to open an activity for the family.'],
+      'mode.groupLabel': ['Chọn không khí bàn chơi', 'Choose the table atmosphere'],
+      'mode.gentle': ['Sum vầy nhẹ nhàng', 'Gentle gathering'],
+      'mode.festive': ['Hội làng rộn ràng', 'Festive village'],
+      'mode.gentleDesc': ['Tự nguyện, không chấm điểm — hợp gia đình nhiều thế hệ.', 'Optional and unscored — ideal for multi-generational tables.'],
+      'mode.festiveDesc': ['Đúng nhận dấu Lộc. Chưa đúng có thử thách vui, có thể đổi hoặc bỏ qua.', 'Get a stamp for a correct answer. Try a short dare on a miss, or swap or skip it.'],
+      'mode.festiveTag': ['Thử thách Hội làng · {cat}', 'Festive dare · {cat}'],
+      'mode.rewardStamp': ['✦ Lộc Văn Hóa', '✦ Cultural Blessing'],
+      'mode.rescueButton': ['Cả bàn cứu bồ', 'Team rescue'],
+      'mode.rescueActive': ['Mời 1–2 người ngồi cạnh cùng làm.', 'Invite 1–2 people nearby to join in.'],
+      'mode.rescueOffSR': ['Đã chuyển về tự thực hiện thử thách.', 'Switched back to solo dare.'],
+      'mode.timerStart': ['Hẹn giờ {n} giây', '{n}s timer'],
+      'mode.timerRestart': ['Hẹn lại {n} giây', 'Restart {n}s timer'],
+      'mode.srFestive': ['Đã bật chế độ Hội làng rộn ràng.', 'Festive village mode is on.'],
+      'mode.srGentle': ['Đã chuyển về chế độ Sum vầy nhẹ nhàng.', 'Gentle gathering mode is on.'],
+      'mode.goldStamp': ['★ Am hiểu', '★ Spot on'],
+      'mode.titlesLabel': ['Danh hiệu hành trình', 'Journey honours'],
+      'mode.title.scholar': ['Từ điển sống Ba Miền', 'Living Heritage Guide'],
+      'mode.title.scholarDesc': ['Đoán trúng {n} câu văn hóa', 'Answered {n} culture cards right'],
+      'mode.title.memory': ['Người giữ lửa ký ức', 'Memory Keeper'],
+      'mode.title.memoryDesc': ['Lưu giữ {n} kỷ niệm địa danh', 'Saved {n} place memories'],
+      'mode.title.artist': ['Nghệ sĩ hội làng', 'Village Storyteller'],
+      'mode.title.artistDesc': ['Hoàn thành {n} hoạt động gắn kết', 'Completed {n} group activities'],
+      'mode.title.explorer': ['Hành khách xuyên Việt', 'Across the Regions'],
+      'mode.title.explorerDesc': ['Đi qua {n} miền di sản', 'Visited {n} heritage regions'],
+      'mode.title.pioneer': ['Hành khách khởi hành', 'First-Stop Explorer'],
+      'mode.title.pioneerDesc': ['Đã mở dấu ấn hành trình đầu tiên', 'Opened the journey’s first stamp']
     };
     const dict = { vi: {}, en: {} };
     for (const [key, [vi, en]] of Object.entries(labels)) {

@@ -32,8 +32,29 @@
 #deckModal .canva-hint p { margin: 0; padding: 0 12px 11px; font-size: 14px; line-height: 1.55; color: #fff3e6; }
 #deckModal .canva-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 #deckModal .canva-card-note { font-size: 12px; color: #f8d5c8; }
+#deckModal .canva-verdict-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+#deckModal .canva-verdict-row .canva-card-note { grid-column: 1 / -1; }
+#deckModal .canva-verdict-btn {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #ffdf8e75;
+  border-radius: 8px;
+  background: #00000028;
+  color: #fff6e6;
+  font: 600 12px / 1.25 'Be Vietnam Pro', system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .14s ease;
+}
+#deckModal .canva-verdict-btn:hover { background: #ffffff20; border-color: #ffdf8e; }
+#deckModal .canva-verdict-btn.is-right[aria-pressed="true"] { background: #266b46; border-color: #a8e8c1; color: #ffffff; box-shadow: 0 2px 8px #0a291a55; }
+#deckModal .canva-verdict-btn.is-wrong[aria-pressed="true"] { background: #6b2918; border-color: #f4b78b; color: #fff6e6; box-shadow: 0 2px 8px #2c0d0655; }
+#deckModal .canva-verdict-btn:focus-visible { outline: 2px solid #ffdf8e; outline-offset: 2px; }
 
 @media (max-width: 560px) {
   #deckModal .canva-roles { width: 100%; }
   #deckModal .canva-card-actions .btn-lg { width: 100%; }
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  #deckModal .canva-card-bottom { gap: 7px; }
+  #deckModal .canva-verdict-btn { padding-inline: 6px; font-size: 11px; }
 }

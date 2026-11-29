@@ -681,7 +681,7 @@
     }
     if(action==='draw'){draw(button.dataset.card);return;}
     if(action==='map'){setMode('play');return;}
-    if(action==='option'&&!stop.revealed){stop.selected=Number(button.dataset.option);renderCards();focus(`[data-voyage-action="option"][data-option="${stop.selected}"]`);return;}
+    if(action==='option'&&!stop.revealed){stop.selected=Number(button.dataset.option);FolkAudio.playOptionTap?.();renderCards();focus(`[data-voyage-action="option"][data-option="${stop.selected}"]`);return;}
     if(action==='helper'){
       const helper = $('#voyageHelper');
       stop.helperOpen = helper.hidden;
@@ -694,14 +694,17 @@
       if (action === 'check' && stop.selected === null) return;
       stop.revealed = true;
       stop.unlocked = true;
+      if (action === 'explain') FolkAudio.playRevealLearn?.();
+      else if (stop.selected === activeCard()?.correct) FolkAudio.playAnswerCorrect?.(1);
+      else FolkAudio.playAnswerWrong?.();
       renderCards();
       focus('#voyageActivity');
       return;
     }
-    if(action==='unseal'){stop.unlocked=true;renderCards();announce(say('back'));focus('#voyageActivity');return;}
+    if(action==='unseal'){stop.unlocked=true;FolkAudio.playUnsealLotus?.();renderCards();announce(say('back'));focus('#voyageActivity');return;}
     if(s.phase !== 'letter' && !stop.unlocked && action !== 'skip')return;
     if(action==='word'){const n=Number(button.dataset.item);if(!getLetter()?.words?.[n])return;stop.wordIndex=stop.wordIndex===n?-1:n;renderScene();focus(`[data-voyage-action="word"][data-item="${n}"]`);return;}
-    if(action==='alternate'){stopTimer();stop.activity=(stop.activity+1)%getStep().activities.length;if(s.phase==='card'){renderCards();focus('#voyageActivity');}else{renderScene();focus('#seaInvitation');}return;}
+    if(action==='alternate'){stopTimer();stop.activity=(stop.activity+1)%getStep().activities.length;FolkAudio.playOptionTap?.();if(s.phase==='card'){renderCards();focus('#voyageActivity');}else{renderScene();focus('#seaInvitation');}return;}
     if(action==='bag'){const n=Number(button.dataset.item);if(!D.bag[n])return;if(stop.bag.includes(n))stop.bag=stop.bag.filter(x=>x!==n);else if(stop.bag.length<3)stop.bag.push(n);else {announce(say('bagFull'));return;}if(s.phase==='card')renderCards();else renderScene();focus(`[data-voyage-action="bag"][data-item="${n}"]`);return;}
     if(action==='starter'){
       const index = Number(button.dataset.item);
@@ -740,7 +743,8 @@
     s.turnIndex = (((stop.cardId || stop.opened) ? stop.playerIdx : readerIndex()) + 1) % participantSlots;
     updateSessionHeaderUI();
     renderSidebarTrackers();
-    s.lastSent=s.index;s.index+=1;s.phase='sent';s.roleOffset=0;FolkAudio.playPentatonicChime();
+    s.lastSent=s.index;s.index+=1;s.phase='sent';s.roleOffset=0;
+    if(status==='done')FolkAudio.playCardComplete?.();else FolkAudio.playCardSkip?.();
     render();
     focus('[data-voyage-action="next-letter"]');
     announce(status==='done'?say('done'):say('skipped'));
