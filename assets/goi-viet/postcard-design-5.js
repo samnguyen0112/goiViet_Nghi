@@ -22,13 +22,21 @@
     text(T('png.title','Lưu bút một chuyến đi'),58,116,38,ink,700,'display');
     const date=new Date().toLocaleDateString(window.GoiVietI18n?.lang()==='en'?'en-GB':'vi-VN');
     const dateLine = groupPlay ? date : T('png.players',`${state.playerCount} người cùng chơi   ·   ${date}`,{n:state.playerCount,date});
-    text(dateLine,60,146,14,muted);
+    const titles = window.GoiVietPlayMode?.getJourneyTitles?.() || [];
+    text(dateLine,60,titles.length ? 143 : 146,14,muted);
+    if (titles.length) {
+      const titleLine = titles.map(t => `✦ ${t.name}`).join('   ·   ');
+      g.fillStyle = goldText;
+      g.font = canvasFont(12.5, 600);
+      drawPostcardTextLines(g, titleLine, 60, 164, W - 360, 16, 1);
+    }
     const logo=postcardArtwork.logo;
     // Preview 3: the ivory-ribbon logo needs more room than the solid red mark to stay legible.
     if(logo){const scale=Math.min(220/logo.naturalWidth,92/logo.naturalHeight);g.drawImage(logo,W-282,44,logo.naturalWidth*scale,logo.naturalHeight*scale);}
     else text('Gói Việt',W-245,100,31,red,700,'display');
     text(T('png.stamps',`${state.completedStamps.length} dấu kỷ niệm`,{n:state.completedStamps.length}),W-247,150,15,red,600);
-    g.strokeStyle='#d7c49d';g.beginPath();g.moveTo(58,173);g.lineTo(W-58,173);g.stroke();
+    const dividerY = titles.length ? 176 : 173;
+    g.strokeStyle='#d7c49d';g.beginPath();g.moveTo(58,dividerY);g.lineTo(W-58,dividerY);g.stroke();
     const x1=58,x2=558,col=464,top=194,bottom=H-100;
     box(x1,top,col,bottom-top,12,'#f5efdf',null);box(x2,top,col,bottom-top,12,'#f9f3e5',null);
     text('01',x1+20,top+30,13,goldText,600);text(T('png.visited','Những ga đã ghé'),x1+53,top+31,21,ink,700,'display');
@@ -45,7 +53,8 @@
       lines(T('png.emptyHint','Chơi thẻ hoặc đọc sách để lưu dấu hành trình.'),x1+22,y+122,col-44,14,muted,3);
     }else for(const [i,stamp] of stamps.entries()){
       text(String(i+1).padStart(2,'0'),x1+20,y,12,goldText,600);
-      const station = groupPlay ? stamp.placeName : `${stamp.placeName} · ${stamp.player}`;
+      const baseStation = groupPlay ? stamp.placeName : `${stamp.placeName} · ${stamp.player}`;
+      const station = stamp.outcome === 'correct' ? `★ ${baseStation}` : baseStation;
       g.font=canvasFont(14,600);g.fillStyle=ink;drawPostcardTextLines(g,station,x1+48,y,col-68,20,1);
       lines(stamp.activity||stamp.topic||'',x1+48,y+21,col-68,12,muted,1);y+=48;
     }
